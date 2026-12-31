@@ -37,7 +37,7 @@ pre{font:inherit;font-size:16px;white-space:pre-wrap;background:#fff;border-radi
 <p class="small">รีวิวเป็นความเห็นส่วนบุคคล ผลของแต่ละคนอาจต่างกัน</p>
 </main><script>
 // เพิ่มรีวิวจริงที่ได้รับอนุญาตแล้วเท่านั้น รูปแบบ: {text:"ข้อความ", name:"ชื่อเล่น", info:"เช่น คุณแม่ของน้อง ป.3", date:"ม.ค. 2570"}
-const REVIEWS={kids:[],students:[],teachers:[]};
+const REVIEWS={kids:[{text:"อัลฮัมดุลิลลาฮ์ค่ะ เอาไปท่องจำตามที่หมอแนะนำค่ะ จำได้เร็วขึ้น แล้วก็ไม่กดดันด้วยค่ะ ลูกบอกว่าชิว ๆ ค่ะ",name:"ผู้ปกครองท่านหนึ่ง",info:"ลูกตรวจ STIFIn กับเรา · จากแชต LINE"}],students:[],teachers:[]};
 const INFO={kids:["ลูก ๆ","คุณพ่อคุณแม่เล่าแทนลูกได้","ผู้ปกครองของเด็กอายุ:"],students:["นักเรียน","เล่าว่านำผลไปใช้กับการเรียนอย่างไร","ระดับชั้น:"],teachers:["อาจารย์","เล่าว่านำไปใช้ในห้องเรียนอย่างไร","วิชาหรือระดับชั้นที่สอน:"]};
 const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('[role=tab]')],el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
 function show(k,focus){tabs.forEach(t=>{const on=t.dataset.k===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
