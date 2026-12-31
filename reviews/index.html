@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>รีวิว | STIFIn Thailand</title>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b:#0055ff;--ink:#10141f;--soft:#4d5668;--card:#f2f4f8;--sky:#dfe9ff}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:400 17px/1.7 Anuphan,"Noto Sans Thai",sans-serif;color:var(--ink);background:#fff}
+main{max-width:760px;margin:auto;padding:0 15px 48px}:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.up{display:inline-block;padding:14px 6px 0;font-weight:600;text-decoration:none;color:var(--b)}
+h1{font-size:32px;line-height:1.4;padding:10px 6px 0}.lead{color:var(--soft);padding:4px 6px 18px}h2{font-size:21px;line-height:1.45}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--card);border-radius:20px;padding:5px}
+button{font:inherit;cursor:pointer;border:0;color:var(--ink)}
+.tabs button{background:none;border-radius:16px;min-height:46px;font-weight:600}.tabs button[aria-selected=true]{background:var(--b);color:#fff}
+.list{display:grid;gap:13px;margin:13px 0}
+figure,.empty,.send{border-radius:28px;padding:22px}figure,.empty{background:var(--card)}figcaption{margin-top:10px;color:var(--soft)}figcaption b{color:var(--ink);display:block}
+.empty p{color:var(--soft);margin-top:4px}.send{background:var(--sky)}.send ul{padding-left:1.2em;margin:8px 0 0}
+pre{font:inherit;font-size:16px;white-space:pre-wrap;background:#fff;border-radius:18px;padding:14px 18px;margin:14px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.acts>*{flex:1 1 150px;text-align:center;border-radius:99px;padding:11px 20px;font-weight:700;text-decoration:none}
+.go{background:var(--b);color:#fff}.copy{background:#fff}.small{font-size:15px;color:var(--soft);padding:16px 6px 0}
+</style></head><body><main>
+<a class="up" href="../">‹ STIFIn Thailand</a>
+<h1>รีวิวจากผู้ใช้จริง</h1><p class="lead">ประสบการณ์จากครอบครัว นักเรียน และอาจารย์</p>
+<div class="tabs" role="tablist" aria-label="หมวดรีวิว">
+<button role="tab" id="t-kids" aria-controls="panel" data-k="kids">ลูก ๆ</button><button role="tab" id="t-students" aria-controls="panel" data-k="students">นักเรียน</button><button role="tab" id="t-teachers" aria-controls="panel" data-k="teachers">อาจารย์</button></div>
+<div class="list" id="panel" role="tabpanel" tabindex="0"></div>
+<section class="send"><h2>เคยตรวจแล้ว เล่าให้เราฟังได้</h2>
+<ul><li>เล่าตามจริง ทั้งสิ่งที่ชอบและสิ่งที่ควรปรับ</li><li>ใช้ชื่อเล่นได้ ไม่ต้องส่งรูปเด็ก</li><li>รีวิวของผู้เยาว์ ให้ผู้ปกครองเป็นผู้ส่ง</li></ul>
+<pre id="form"></pre>
+<div class="acts"><button class="copy" type="button">คัดลอกข้อความ</button><a class="go" href="https://line.me/ti/p/~hydrolife">ส่งทาง LINE</a></div><p role="status" class="st"></p></section>
+<p class="small">รีวิวเป็นความเห็นส่วนบุคคล ผลของแต่ละคนอาจต่างกัน</p>
+</main><script>
+// เพิ่มรีวิวจริงที่ได้รับอนุญาตแล้วเท่านั้น รูปแบบ: {text:"ข้อความ", name:"ชื่อเล่น", info:"เช่น คุณแม่ของน้อง ป.3", date:"ม.ค. 2570"}
+const REVIEWS={kids:[],students:[],teachers:[]};
+const INFO={kids:["ลูก ๆ","คุณพ่อคุณแม่เล่าแทนลูกได้","ผู้ปกครองของเด็กอายุ:"],students:["นักเรียน","เล่าว่านำผลไปใช้กับการเรียนอย่างไร","ระดับชั้น:"],teachers:["อาจารย์","เล่าว่านำไปใช้ในห้องเรียนอย่างไร","วิชาหรือระดับชั้นที่สอน:"]};
+const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('[role=tab]')],el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function show(k,focus){tabs.forEach(t=>{const on=t.dataset.k===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
+ const p=$('#panel');p.replaceChildren();p.setAttribute('aria-labelledby','t-'+k);
+ REVIEWS[k].forEach(r=>{const f=el('figure'),q=el('blockquote',r.text),c=el('figcaption');c.append(el('b',r.name),[r.info,r.date].filter(Boolean).join(' · '));f.append(q,c);p.append(f)});
+ if(!REVIEWS[k].length){const d=el('div','','empty');d.append(el('h2','ยังไม่มีรีวิวในหมวด'+INFO[k][0]),el('p',INFO[k][1]));p.append(d)}
+ $('#form').textContent=`รีวิว STIFIn Thailand (${INFO[k][0]})\nชื่อเล่น:\n${INFO[k][2]}\nสิ่งที่ได้จากการตรวจ:\nสิ่งที่อยากให้ปรับ:\nอนุญาตให้ลงเว็บไซต์: ได้ / ไม่ได้`;$('.st').textContent=''}
+tabs.forEach((t,i)=>{t.onclick=()=>show(t.dataset.k);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)show(tabs[(i+d+3)%3].dataset.k,true)}});
+$('.copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#form').textContent);$('.st').textContent='คัดลอกแล้ว วางในแชต LINE ได้เลย'}catch{getSelection().selectAllChildren($('#form'));$('.st').textContent='กดค้างที่ข้อความด้านบนแล้วเลือกคัดลอก'}};
+show('kids');
+</script></body></html>
