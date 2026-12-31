@@ -17,6 +17,7 @@ button{font:inherit;cursor:pointer;border:0;color:var(--ink)}
 figure,.empty,.send{border-radius:28px;padding:22px}figure,.empty{background:var(--card)}figcaption{margin-top:10px;color:var(--soft)}figcaption b{color:var(--ink);display:block}
 .empty p{color:var(--soft);margin-top:4px}.send{background:var(--sky)}.send ul{padding-left:1.2em;margin:8px 0 0}
 pre{font:inherit;font-size:16px;white-space:pre-wrap;background:#fff;border-radius:18px;padding:14px 18px;margin:14px 0}
+.about{padding:20px 6px 26px}.src{color:var(--soft);font-size:16px}h3{font-size:18px;line-height:1.5;margin-top:16px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}.acts>*{flex:1 1 150px;text-align:center;border-radius:99px;padding:11px 20px;font-weight:700;text-decoration:none}
 .go{background:var(--b);color:#fff}.copy{background:#fff}.small{font-size:15px;color:var(--soft);padding:16px 6px 0}
 </style></head><body><main>
@@ -25,6 +26,10 @@ pre{font:inherit;font-size:16px;white-space:pre-wrap;background:#fff;border-radi
 <div class="tabs" role="tablist" aria-label="หมวดรีวิว">
 <button role="tab" id="t-kids" aria-controls="panel" data-k="kids">ลูก ๆ</button><button role="tab" id="t-students" aria-controls="panel" data-k="students">นักเรียน</button><button role="tab" id="t-teachers" aria-controls="panel" data-k="teachers">อาจารย์</button></div>
 <div class="list" id="panel" role="tabpanel" tabindex="0"></div>
+<section class="about"><h2>การคุยผลช่วยเรื่องอะไรได้บ้าง</h2><p class="src">คำอธิบายจาก STIFIn Thailand ไม่ใช่รีวิวจากผู้ใช้</p>
+<h3>สำหรับครอบครัว</h3><p>ช่วยให้ผู้ปกครองเข้าใจวิธีเรียนรู้และวิธีสื่อสารที่เหมาะกับลูกมากขึ้น ลดการเปรียบเทียบกับเด็กคนอื่น และเห็นจุดที่ควรส่งเสริมหรือระวังในการดูแลประจำวัน</p>
+<h3>สำหรับนักเรียน</h3><p>ช่วยให้นักเรียนได้สำรวจตัวเองว่าเรียนแบบไหนแล้วจำได้ดี ทำงานแบบไหนแล้วเหนื่อยน้อยลง และนำไปปรับใช้กับการอ่านหนังสือ การทำการบ้าน และการเตรียมสอบได้</p>
+<h3>สำหรับอาจารย์</h3><p>ช่วยให้อาจารย์เห็นความแตกต่างของผู้เรียนแต่ละคนชัดขึ้น ใช้ประกอบการสื่อสาร การมอบหมายงาน และการดูแลนักเรียนในห้องเรียน โดยไม่ใช้ผลตรวจแทนการสังเกตเด็กจริง</p></section>
 <section class="send"><h2>เคยตรวจแล้ว เล่าให้เราฟังได้</h2>
 <ul><li>เล่าตามจริง ทั้งสิ่งที่ชอบและสิ่งที่ควรปรับ</li><li>ใช้ชื่อเล่นได้ ไม่ต้องส่งรูปเด็ก</li><li>รีวิวของผู้เยาว์ ให้ผู้ปกครองเป็นผู้ส่ง</li></ul>
 <pre id="form"></pre>
