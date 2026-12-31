@@ -60,3 +60,9 @@ footer{padding-block:24px;color:var(--soft)}
 .contact dl{grid-template-columns:repeat(3,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* สีตัวอักษร 5 กลุ่ม: S แดง, T ดำ, I น้ำเงิน, F เขียว, In เหลือง (ขอบเข้มให้อ่านออกบนพื้นขาว) */
+.types li:nth-child(1) .mark{color:#d0182b}
+.types li:nth-child(2) .mark{color:#000}
+.types li:nth-child(3) .mark{color:#0b4fd0}
+.types li:nth-child(4) .mark{color:#0a7a3d}
+.types li:nth-child(5) .mark{color:#ffcc00;-webkit-text-stroke:3px #172238;paint-order:stroke fill}
